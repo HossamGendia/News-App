@@ -22,7 +22,7 @@ class _CustomDrawerState extends State<CustomDrawerView> {
 
     return Container(
       width: MediaQuery.of(context).size.width * 0.7,
-      color: ColorPallete.scaffoldBackground,
+      color: ColorPallete.scaffoldDarkBackground,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -48,7 +48,7 @@ class _CustomDrawerState extends State<CustomDrawerView> {
               child: Row(
                 spacing: 20,
                 children: [
-                  Image.asset(AppAssets.goToHomeIcn, width: 24, height: 24),
+                  Image.asset(AppAssets.goToHomeIcn, width: 24, height: 24,),
                   Text(
                     "Go Home",
                     style: theme.titleLarge!.copyWith(

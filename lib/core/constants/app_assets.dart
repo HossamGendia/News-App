@@ -13,5 +13,5 @@ abstract class AppAssets {
 
   static const String goToHomeIcn = "assets/icons/goToHome_Icn.png";
   static const String themeIcn = "assets/icons/theme_Icn.png";
-  static const String langeuageIcn = "assets/icons/language_Icn.png";
+  static const String languageIcn = "assets/icons/language_Icn.png";
 }

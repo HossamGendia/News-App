@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/core/theme_manager/color_pallete.dart';
 import 'package:news_app/models/category_data.dart';
 
 class CategoryCardItem extends StatelessWidget {
@@ -34,7 +35,7 @@ class CategoryCardItem extends StatelessWidget {
           //width: 170,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(50),
-            color: Colors.white54,
+            //color: Colors.white54,
           ),
           child: Directionality(
             textDirection: index % 2 == 0 ? TextDirection.ltr : TextDirection.rtl,
@@ -43,7 +44,7 @@ class CategoryCardItem extends StatelessWidget {
               child: Container(
                 width: 170,
                 // height: ,
-                color: Colors.white,
+                color: Colors.white54,
                 child: Row(
                   //spacing: 10,
                   mainAxisSize: MainAxisSize.min,
@@ -55,7 +56,7 @@ class CategoryCardItem extends StatelessWidget {
                           "View All",
                           textAlign: TextAlign.center,
                           style: theme.textTheme.headlineSmall?.copyWith(
-                              color: Colors.white
+                              color: ColorPallete.scaffoldDarkBackground,
                           ),
                         ),
                       ),
