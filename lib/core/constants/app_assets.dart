@@ -1,0 +1,17 @@
+abstract class AppAssets {
+  static const String appLogo = 'assets/icons/news_app_icon.png';
+  static const String appLogoDark = 'assets/icons/news_app_dark_icn.png';
+  static const String searchIcn = 'assets/icons/search_icn.png';
+  static const String generalImg = 'assets/images/general_img.png';
+  static const String businessImg = 'assets/images/business_img.png';
+  static const String sportsImg = 'assets/images/sports_img.png';
+  static const String scienceImg = 'assets/images/science_img.png';
+  static const String entertainmentImg = 'assets/images/entertainment_img.png';
+  static const String healthImg = 'assets/images/health_img.png';
+  static const String technologyImg = 'assets/images/technology_img.png';
+
+
+  static const String goToHomeIcn = "assets/icons/goToHome_Icn.png";
+  static const String themeIcn = "assets/icons/theme_Icn.png";
+  static const String langeuageIcn = "assets/icons/language_Icn.png";
+}
