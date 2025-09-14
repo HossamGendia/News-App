@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/constants/app_assets.dart';
+import 'package:news_app/core/network/api_requests.dart';
 import 'package:news_app/models/category_data.dart';
 import 'package:news_app/modules/home/widgets/category_card_item.dart';
+import 'package:news_app/modules/home/widgets/category_details_view.dart';
 import 'package:news_app/modules/home/widgets/custom_drawer_view.dart';
 
 class HomeView extends StatefulWidget {
@@ -65,55 +67,70 @@ class _HomeViewState extends State<HomeView> {
     var theme = Theme.of(context).textTheme;
 
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ApiRequests.getArticles("sports").then((value) {
+            print(value);
+          });
+        },
+      ),
       appBar: AppBar(
         forceMaterialTransparency: true,
         centerTitle: true,
-        title: Text("Home", style: theme.titleLarge),
+        title: Text(
+          selectedCategory == null ? "Home" : selectedCategory!.title,
+          style: theme.titleLarge,
+        ),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Image.asset(AppAssets.searchIcn ,width: 30, height: 30),
+            child: Image.asset(AppAssets.searchIcn, width: 30, height: 30),
           ),
         ],
       ),
       drawer: CustomDrawerView(
-        onGoToHomeClicked: (){
+        onGoToHomeClicked: () {
           setState(() {
             selectedCategory = null;
           });
           Navigator.of(context).pop();
         },
       ),
-      body: selectedCategory == null ?Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: SingleChildScrollView(
-          physics: ClampingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 22),
-              Text("Good Morning\nHere is Some News For You", style: theme.headlineSmall),
-              SizedBox(height: 16),
-              ListView.separated(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+      body: selectedCategory == null
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: SingleChildScrollView(
+                physics: ClampingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 22),
+                    Text(
+                      "Good Morning\nHere is Some News For You",
+                      style: theme.headlineSmall,
+                    ),
+                    SizedBox(height: 16),
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
 
-                itemBuilder: (context, index) {
-                  return CategoryCardItem(
-                    index: index,
-                    onTap: onClickedOnCategory,
-                    categoryData: categoriesDataList[index],
-                  );
-                },
-                separatorBuilder: (context, item) {
-                  return SizedBox(height: 17);
-                },
-                itemCount: categoriesDataList.length,
+                      itemBuilder: (context, index) {
+                        return CategoryCardItem(
+                          index: index,
+                          onTap: onClickedOnCategory,
+                          categoryData: categoriesDataList[index],
+                        );
+                      },
+                      separatorBuilder: (context, item) {
+                        return SizedBox(height: 17);
+                      },
+                      itemCount: categoriesDataList.length,
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
-        ),
-      ) : Text("Ahlan Ahlan Ahlan Beeeek"),
+            )
+          : CategoryDetailsView(category: selectedCategory!.id),
     );
   }
 
